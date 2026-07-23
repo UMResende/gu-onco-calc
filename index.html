@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Calculadora de apoio a decisao em uro-oncologia (prostata). Uso pessoal. Nenhum dado e armazenado.">
+  <meta name="theme-color" content="#0b3d5c">
+  <title>gu-onco-calc &middot; Prostata</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="app-header__inner">
+      <h1 class="app-header__title">gu-onco-calc</h1>
+      <span class="app-header__sub">Prostata &middot; apoio a decisao</span>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Calculadoras">
+    <button class="tab" role="tab" data-tab="mskcc" aria-selected="true">Nomograma MSKCC</button>
+    <button class="tab" role="tab" data-tab="psadt" aria-selected="false">PSA DT / velocidade</button>
+    <button class="tab" role="tab" data-tab="risco" aria-selected="false">Grupo de risco</button>
+    <button class="tab" role="tab" data-tab="fontes" aria-selected="false">Fontes</button>
+  </nav>
+
+  <main class="content">
+
+    <!-- ================= MSKCC ================= -->
+    <section id="tab-mskcc" class="panel" role="tabpanel">
+      <h2>Nomograma MSKCC pre-prostatectomia radical</h2>
+      <p class="lead">Probabilidade de achados patologicos na peca de prostatectomia radical, a partir de dados pre-operatorios.</p>
+
+      <form id="mskcc-form" class="form" novalidate>
+        <div class="field">
+          <label for="m-age">Idade <span class="unit">(anos)</span></label>
+          <input id="m-age" name="age" type="number" inputmode="numeric" min="30" max="90" step="1" placeholder="ex.: 64" required>
+        </div>
+        <div class="field">
+          <label for="m-psa">PSA pre-operatorio <span class="unit">(ng/mL)</span></label>
+          <input id="m-psa" name="psa" type="number" inputmode="decimal" min="0.1" max="300" step="0.01" placeholder="ex.: 6.5" required>
+        </div>
+        <div class="field field--split">
+          <div>
+            <label for="m-gp">Gleason primario</label>
+            <select id="m-gp" name="gp" required>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+            </select>
+          </div>
+          <div>
+            <label for="m-gs">Gleason secundario</label>
+            <select id="m-gs" name="gs" required>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+            </select>
+          </div>
+        </div>
+        <p class="derived" id="m-gg">Grade Group (ISUP): &mdash;</p>
+        <div class="field">
+          <label for="m-stage">Estadio clinico (cT) <span class="unit">&mdash; toque retal, AJCC 8&ordf; ed.</span></label>
+          <select id="m-stage" name="stage" required>
+            <option value="T1c">T1c (nao palpavel)</option>
+            <option value="T2a">T2a</option>
+            <option value="T2b">T2b</option>
+            <option value="T2c">T2c</option>
+            <option value="T3a">T3a</option>
+            <option value="T3b">T3b</option>
+          </select>
+        </div>
+        <button type="submit" class="btn">Calcular</button>
+      </form>
+
+      <div id="mskcc-result" class="result" hidden></div>
+
+      <div class="source">
+        <strong>Fonte:</strong> Metodologia de Kattan MW, Eastham JA, Scardino PT et al. (MSKCC).
+        Coeficientes da ferramenta online <em>MSKCC Prostate Cancer Nomograms</em>, versao de 2 de junho de 2022
+        (regressao logistica com spline cubico restrito). Checagem cruzada: MedPhysUL/prostate-nomograms.<br>
+        <strong>Coorte:</strong> institucional MSKCC (Nova York, EUA), n &asymp; 13.600&ndash;14.900 por desfecho;
+        populacao predominantemente branca. <strong>Nao inclui populacao brasileira.</strong>
+      </div>
+    </section>
+
+    <!-- ================= PSADT ================= -->
+    <section id="tab-psadt" class="panel" role="tabpanel" hidden>
+      <h2>Tempo de duplicacao do PSA (PSADT) e velocidade</h2>
+      <p class="lead">Informe pelo menos 2 pares de data e PSA (idealmente &ge; 3). Ordem indiferente.</p>
+
+      <form id="psadt-form" class="form" novalidate>
+        <div id="psadt-rows"></div>
+        <button type="button" class="btn btn--ghost" id="psadt-add">+ Adicionar medida</button>
+        <button type="submit" class="btn">Calcular</button>
+      </form>
+
+      <div id="psadt-result" class="result" hidden></div>
+
+      <div class="source">
+        <strong>PSADT</strong> = ln(2) / (coeficiente angular da regressao linear de ln[PSA] vs tempo).
+        <strong>Velocidade</strong> = coeficiente angular da regressao linear de PSA vs tempo (ng/mL/ano).
+        Metodo identico ao <em>MSKCC PSA Doubling Time nomogram</em>.<br>
+        <strong>Fontes:</strong> Schmid HP, McNeal JE, Stamey TA. <em>Cancer.</em> 1993;71(6):2031&ndash;2040 (cinetica log-linear);
+        Carter HB, Pearson JD, Metter EJ et al. <em>JAMA.</em> 1992;267(16):2215&ndash;2220 (velocidade de PSA).
+      </div>
+    </section>
+
+    <!-- ================= RISCO ================= -->
+    <section id="tab-risco" class="panel" role="tabpanel" hidden>
+      <h2>Classificacao de grupo de risco</h2>
+      <p class="lead">D'Amico (1998) e NCCN v1.2025 lado a lado.</p>
+
+      <form id="risco-form" class="form" novalidate>
+        <div class="field">
+          <label for="r-psa">PSA <span class="unit">(ng/mL)</span></label>
+          <input id="r-psa" name="psa" type="number" inputmode="decimal" min="0.1" max="300" step="0.01" placeholder="ex.: 8.0" required>
+        </div>
+        <div class="field field--split">
+          <div>
+            <label for="r-gp">Gleason primario</label>
+            <select id="r-gp" name="gp" required>
+              <option value="3">3</option><option value="4">4</option><option value="5">5</option>
+            </select>
+          </div>
+          <div>
+            <label for="r-gs">Gleason secundario</label>
+            <select id="r-gs" name="gs" required>
+              <option value="3">3</option><option value="4">4</option><option value="5">5</option>
+            </select>
+          </div>
+        </div>
+        <p class="derived" id="r-gg">Grade Group (ISUP): &mdash;</p>
+        <div class="field">
+          <label for="r-stage">Estadio clinico (cT)</label>
+          <select id="r-stage" name="stage" required>
+            <option value="T1c">T1c</option>
+            <option value="T1a">T1a</option>
+            <option value="T1b">T1b</option>
+            <option value="T2a">T2a</option>
+            <option value="T2b">T2b</option>
+            <option value="T2c">T2c</option>
+            <option value="T3a">T3a</option>
+            <option value="T3b">T3b</option>
+            <option value="T4">T4</option>
+          </select>
+        </div>
+
+        <details class="optional">
+          <summary>Campos opcionais (refinam a subclassificacao NCCN)</summary>
+          <div class="field">
+            <label for="r-density">Densidade de PSA <span class="unit">(ng/mL/g)</span></label>
+            <input id="r-density" name="density" type="number" inputmode="decimal" min="0" max="10" step="0.001" placeholder="ex.: 0.12">
+          </div>
+          <div class="field field--split">
+            <div>
+              <label for="r-pos">Fragmentos positivos</label>
+              <input id="r-pos" name="pos" type="number" inputmode="numeric" min="0" max="60" step="1" placeholder="ex.: 3">
+            </div>
+            <div>
+              <label for="r-total">Fragmentos totais</label>
+              <input id="r-total" name="total" type="number" inputmode="numeric" min="1" max="60" step="1" placeholder="ex.: 12">
+            </div>
+          </div>
+        </details>
+
+        <button type="submit" class="btn">Calcular</button>
+      </form>
+
+      <div id="risco-result" class="result" hidden></div>
+
+      <div class="source">
+        <strong>D'Amico:</strong> D'Amico AV, Whittington R, Malkowicz SB et al. <em>JAMA.</em> 1998;280(11):969&ndash;974.
+        Coorte &asymp; 1.872 homens, Boston/EUA, predominantemente branca.<br>
+        <strong>NCCN:</strong> NCCN Clinical Practice Guidelines in Oncology &mdash; Prostate Cancer, v1.2025 (diretriz de consenso; base majoritariamente norte-americana/europeia).
+        <strong>Nenhuma coorte e brasileira.</strong>
+      </div>
+    </section>
+
+    <!-- ================= FONTES ================= -->
+    <section id="tab-fontes" class="panel" role="tabpanel" hidden>
+      <h2>Fontes e limitacoes</h2>
+      <div id="fontes-content" class="prose"></div>
+    </section>
+
+  </main>
+
+  <footer id="disclaimer" class="disclaimer"></footer>
+
+  <script src="js/mskcc.js"></script>
+  <script src="js/psadt.js"></script>
+  <script src="js/risco.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
