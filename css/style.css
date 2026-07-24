@@ -14,6 +14,12 @@
   --radius: 10px;
 }
 
+/* Temas por sitio tumoral: azul = prostata, roxo = bexiga, verde = rim */
+body[data-disease="prostata"] { --brand: #0b3d5c; --brand-light: #12608c; --theme-tint: #eef3f6; }
+body[data-disease="bexiga"]   { --brand: #5b2a86; --brand-light: #7b3fb3; --theme-tint: #f2ecf8; }
+body[data-disease="rim"]      { --brand: #0a6b3d; --brand-light: #0e8a4f; --theme-tint: #e8f4ec; }
+body[data-disease="fontes"]   { --brand: #33424d; --brand-light: #4a5b68; --theme-tint: #eef1f3; }
+
 * { box-sizing: border-box; }
 
 html { -webkit-text-size-adjust: 100%; }
@@ -170,4 +176,47 @@ input:focus, select:focus { outline: 2px solid var(--brand-light); border-color:
   .badge--intermediario, .badge--favoravel { background: #3a2e07; color: #f2c94c; }
   .badge--desfavoravel, .badge--alto { background: #3a1512; color: #ff8a7a; }
   .badge--muito-baixo { background: #10303f; color: #7ac6ef; }
+  .disease-btn { color: #c8d3db; }
+  .check { background: #12181d; border-color: var(--line); }
 }
+
+/* Top-level disease nav */
+.diseases {
+  display: flex;
+  gap: 6px;
+  padding: 8px 10px;
+  background: var(--brand);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.disease-btn {
+  flex: 0 0 auto;
+  background: rgba(255,255,255,.12);
+  border: none;
+  color: #fff;
+  padding: 9px 18px;
+  font-size: .95rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.disease-btn[aria-selected="true"] { background: #fff; color: var(--brand); }
+
+/* Theme-tinted source block overrides the default */
+.source { background: var(--theme-tint); }
+
+/* Checkbox rows (IMDC / Motzer) */
+.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  margin-bottom: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: .92rem;
+  cursor: pointer;
+  background: #fff;
+}
+.check input { width: 20px; height: 20px; flex: 0 0 auto; }

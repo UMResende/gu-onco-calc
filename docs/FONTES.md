@@ -112,6 +112,77 @@ alto · muito alto.
 
 ---
 
+---
+
+## 4. Bexiga
+
+### Tabelas de risco EORTC — NMIBC (Ta/T1)
+Escore de 6 fatores para probabilidade de **recorrência** e **progressão** em 1 e 5 anos.
+
+**Pontos (recorrência / progressão):**
+
+| Fator | Categoria | Rec | Prog |
+|---|---|---|---|
+| Nº de tumores | 1 / 2–7 / ≥8 | 0/3/6 | 0/3/3 |
+| Tamanho | <3 cm / ≥3 cm | 0/3 | 0/3 |
+| Recorrência prévia | primário / ≤1/ano / >1/ano | 0/2/4 | 0/2/2 |
+| Categoria T | Ta / T1 | 0/1 | 0/4 |
+| CIS concomitante | não / sim | 0/1 | 0/6 |
+| Grau (WHO 1973) | G1 / G2 / G3 | 0/1/2 | 0/0/5 |
+
+**Faixas de probabilidade (%):**
+
+- Recorrência: escore 0 → 15% (1a) / 31% (5a); 1–4 → 24/46; 5–9 → 38/62; 10–17 → 61/78.
+- Progressão: escore 0 → 0,2/0,8; 2–6 → 1/6; 7–13 → 5/17; 14–23 → 17/45.
+
+- **Fonte:** Sylvester RJ, van der Meijden APM, Oosterlinck W, et al. *Eur Urol.* 2006;49(3):466–477.
+- **Coorte:** 2.596 pacientes, 7 ensaios EORTC (Ta/T1), Europa.
+- **Limitação de época:** anterior ao BCG de manutenção e à re-RTU rotineira → tende a **superestimar** hoje.
+  Existe validação externa **brasileira** do escore.
+
+---
+
+## 5. Rim
+
+### IMDC / Heng — CCR metastático
+6 fatores adversos, 1 ponto cada: Karnofsky <80%; diagnóstico→terapia sistêmica <1 ano; Hb < LIN;
+cálcio corrigido > 10 mg/dL; neutrófilos > LSN; plaquetas > LSN.
+Grupos: **0 = favorável · 1–2 = intermediário · 3–6 = pobre**.
+Cálcio corrigido = Ca + 0,8 × (4 − albumina g/dL).
+- **Fonte:** Heng DYC, Xie W, Regan MM, et al. *J Clin Oncol.* 2009;27(34):5794–5799.
+- **Coorte:** 645 pacientes, 7 centros (Canadá/EUA), era da terapia-alvo. As OS medianas exibidas são
+  referência de validação (variam entre estudos).
+
+### MSKCC / Motzer — CCR metastático
+5 fatores adversos, 1 ponto cada: Karnofsky <80%; LDH > 1,5× LSN; Hb < LIN; cálcio corrigido > 10 mg/dL;
+diagnóstico→tratamento <1 ano. Grupos: **0 = favorável · 1–2 = intermediário · ≥3 = pobre**.
+- **Fonte:** Motzer RJ, Mazumdar M, Bacik J, et al. *J Clin Oncol.* 1999;17(8):2530–2540 (atualização 2004).
+- **Coorte:** MSKCC (~670 pacientes). **Limitação de época:** era do interferon/citocina.
+
+### Leibovich 2003 — CCR de células claras localizado
+Escore 0–11: pT (pT1a 0 / pT1b 2 / pT2 3 / pT3–pT4 4); pN (pNx-pN0 0 / pN1-pN2 2);
+tamanho (<10 cm 0 / ≥10 cm 1); grau Fuhrman (1–2 = 0 / 3 = 1 / 4 = 3); necrose (não 0 / sim 1).
+Grupos: **baixo 0–2 · intermediário 3–5 · alto ≥6** → sobrevida livre de metástase pós-nefrectomia.
+- **Fonte:** Leibovich BC, Blute ML, Cheville JC, et al. *Cancer.* 2003;97(7):1663–1671.
+- **Coorte:** 1.671 pacientes, Mayo Clinic, CCR de células claras.
+
+---
+
+## Calculadoras adiadas (fonte não verificável no momento)
+
+Para não transcrever números não confirmados contra a fonte primária, **não** foram incluídas nesta versão:
+
+- **Grupos de risco EAU 2021 (bexiga)** — Sylvester RJ et al. *Eur Urol.* 2021;79(4):480–488. A tabela
+  categórica completa (Table 6.2) não pôde ser obtida verificada no ambiente.
+- **Escore SSIGN (rim)** — Frank I et al. *J Urol.* 2002;168(6):2395–2400. As atribuições exatas de pontos
+  não puderam ser confirmadas (resumos secundários inconsistentes).
+- **Nomograma pós-cistectomia (bexiga)** — coeficientes não obtidos de fonte primária verificável
+  (mesmo motivo do adiamento das Tabelas de Partin na V1).
+
+Serão adicionadas quando houver acesso ao documento primário.
+
+---
+
 ## Privacidade e arquitetura
 
 Site 100% estático (HTML/CSS/JS puro), sem backend, sem analytics, sem chamadas de

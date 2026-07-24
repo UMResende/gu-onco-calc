@@ -3,186 +3,290 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="description" content="Calculadora de apoio a decisao em uro-oncologia (prostata). Uso pessoal. Nenhum dado e armazenado.">
+  <meta name="description" content="Calculadora de apoio a decisao em uro-oncologia (prostata, bexiga, rim). Uso pessoal. Nenhum dado e armazenado.">
   <meta name="theme-color" content="#0b3d5c">
-  <title>gu-onco-calc &middot; Prostata</title>
+  <title>gu-onco-calc</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body data-disease="prostata">
   <header class="app-header">
     <div class="app-header__inner">
       <h1 class="app-header__title">gu-onco-calc</h1>
-      <span class="app-header__sub">Prostata &middot; apoio a decisao</span>
+      <span class="app-header__sub">apoio a decisao GU</span>
     </div>
   </header>
 
-  <nav class="tabs" role="tablist" aria-label="Calculadoras">
-    <button class="tab" role="tab" data-tab="mskcc" aria-selected="true">Nomograma MSKCC</button>
-    <button class="tab" role="tab" data-tab="psadt" aria-selected="false">PSA DT / velocidade</button>
-    <button class="tab" role="tab" data-tab="risco" aria-selected="false">Grupo de risco</button>
-    <button class="tab" role="tab" data-tab="fontes" aria-selected="false">Fontes</button>
+  <nav class="diseases" role="tablist" aria-label="Sitio tumoral">
+    <button class="disease-btn" role="tab" data-disease="prostata" aria-selected="true">Prostata</button>
+    <button class="disease-btn" role="tab" data-disease="bexiga" aria-selected="false">Bexiga</button>
+    <button class="disease-btn" role="tab" data-disease="rim" aria-selected="false">Rim</button>
+    <button class="disease-btn" role="tab" data-disease="fontes" aria-selected="false">Fontes</button>
   </nav>
 
   <main class="content">
 
-    <!-- ================= MSKCC ================= -->
-    <section id="tab-mskcc" class="panel" role="tabpanel">
-      <h2>Nomograma MSKCC pre-prostatectomia radical</h2>
-      <p class="lead">Probabilidade de achados patologicos na peca de prostatectomia radical, a partir de dados pre-operatorios.</p>
+    <!-- ============================================================ PROSTATA -->
+    <div class="disease-section" data-disease="prostata">
+      <nav class="tabs" role="tablist" aria-label="Calculadoras de prostata">
+        <button class="tab" role="tab" data-tab="mskcc" aria-selected="true">Nomograma MSKCC</button>
+        <button class="tab" role="tab" data-tab="psadt" aria-selected="false">PSA DT / velocidade</button>
+        <button class="tab" role="tab" data-tab="risco" aria-selected="false">Grupo de risco</button>
+      </nav>
 
-      <form id="mskcc-form" class="form" novalidate>
-        <div class="field">
-          <label for="m-age">Idade <span class="unit">(anos)</span></label>
-          <input id="m-age" name="age" type="number" inputmode="numeric" min="30" max="90" step="1" placeholder="ex.: 64" required>
-        </div>
-        <div class="field">
-          <label for="m-psa">PSA pre-operatorio <span class="unit">(ng/mL)</span></label>
-          <input id="m-psa" name="psa" type="number" inputmode="decimal" min="0.1" max="300" step="0.01" placeholder="ex.: 6.5" required>
-        </div>
-        <div class="field field--split">
-          <div>
-            <label for="m-gp">Gleason primario</label>
-            <select id="m-gp" name="gp" required>
-              <option value="3">3</option>
-              <option value="4">4</option>
-              <option value="5">5</option>
-            </select>
-          </div>
-          <div>
-            <label for="m-gs">Gleason secundario</label>
-            <select id="m-gs" name="gs" required>
-              <option value="3">3</option>
-              <option value="4">4</option>
-              <option value="5">5</option>
-            </select>
-          </div>
-        </div>
-        <p class="derived" id="m-gg">Grade Group (ISUP): &mdash;</p>
-        <div class="field">
-          <label for="m-stage">Estadio clinico (cT) <span class="unit">&mdash; toque retal, AJCC 8&ordf; ed.</span></label>
-          <select id="m-stage" name="stage" required>
-            <option value="T1c">T1c (nao palpavel)</option>
-            <option value="T2a">T2a</option>
-            <option value="T2b">T2b</option>
-            <option value="T2c">T2c</option>
-            <option value="T3a">T3a</option>
-            <option value="T3b">T3b</option>
-          </select>
-        </div>
-        <button type="submit" class="btn">Calcular</button>
-      </form>
-
-      <div id="mskcc-result" class="result" hidden></div>
-
-      <div class="source">
-        <strong>Fonte:</strong> Metodologia de Kattan MW, Eastham JA, Scardino PT et al. (MSKCC).
-        Coeficientes da ferramenta online <em>MSKCC Prostate Cancer Nomograms</em>, versao de 2 de junho de 2022
-        (regressao logistica com spline cubico restrito). Checagem cruzada: MedPhysUL/prostate-nomograms.<br>
-        <strong>Coorte:</strong> institucional MSKCC (Nova York, EUA), n &asymp; 13.600&ndash;14.900 por desfecho;
-        populacao predominantemente branca. <strong>Nao inclui populacao brasileira.</strong>
-      </div>
-    </section>
-
-    <!-- ================= PSADT ================= -->
-    <section id="tab-psadt" class="panel" role="tabpanel" hidden>
-      <h2>Tempo de duplicacao do PSA (PSADT) e velocidade</h2>
-      <p class="lead">Informe pelo menos 2 pares de data e PSA (idealmente &ge; 3). Ordem indiferente.</p>
-
-      <form id="psadt-form" class="form" novalidate>
-        <div id="psadt-rows"></div>
-        <button type="button" class="btn btn--ghost" id="psadt-add">+ Adicionar medida</button>
-        <button type="submit" class="btn">Calcular</button>
-      </form>
-
-      <div id="psadt-result" class="result" hidden></div>
-
-      <div class="source">
-        <strong>PSADT</strong> = ln(2) / (coeficiente angular da regressao linear de ln[PSA] vs tempo).
-        <strong>Velocidade</strong> = coeficiente angular da regressao linear de PSA vs tempo (ng/mL/ano).
-        Metodo identico ao <em>MSKCC PSA Doubling Time nomogram</em>.<br>
-        <strong>Fontes:</strong> Schmid HP, McNeal JE, Stamey TA. <em>Cancer.</em> 1993;71(6):2031&ndash;2040 (cinetica log-linear);
-        Carter HB, Pearson JD, Metter EJ et al. <em>JAMA.</em> 1992;267(16):2215&ndash;2220 (velocidade de PSA).
-      </div>
-    </section>
-
-    <!-- ================= RISCO ================= -->
-    <section id="tab-risco" class="panel" role="tabpanel" hidden>
-      <h2>Classificacao de grupo de risco</h2>
-      <p class="lead">D'Amico (1998) e NCCN v1.2025 lado a lado.</p>
-
-      <form id="risco-form" class="form" novalidate>
-        <div class="field">
-          <label for="r-psa">PSA <span class="unit">(ng/mL)</span></label>
-          <input id="r-psa" name="psa" type="number" inputmode="decimal" min="0.1" max="300" step="0.01" placeholder="ex.: 8.0" required>
-        </div>
-        <div class="field field--split">
-          <div>
-            <label for="r-gp">Gleason primario</label>
-            <select id="r-gp" name="gp" required>
-              <option value="3">3</option><option value="4">4</option><option value="5">5</option>
-            </select>
-          </div>
-          <div>
-            <label for="r-gs">Gleason secundario</label>
-            <select id="r-gs" name="gs" required>
-              <option value="3">3</option><option value="4">4</option><option value="5">5</option>
-            </select>
-          </div>
-        </div>
-        <p class="derived" id="r-gg">Grade Group (ISUP): &mdash;</p>
-        <div class="field">
-          <label for="r-stage">Estadio clinico (cT)</label>
-          <select id="r-stage" name="stage" required>
-            <option value="T1c">T1c</option>
-            <option value="T1a">T1a</option>
-            <option value="T1b">T1b</option>
-            <option value="T2a">T2a</option>
-            <option value="T2b">T2b</option>
-            <option value="T2c">T2c</option>
-            <option value="T3a">T3a</option>
-            <option value="T3b">T3b</option>
-            <option value="T4">T4</option>
-          </select>
-        </div>
-
-        <details class="optional">
-          <summary>Campos opcionais (refinam a subclassificacao NCCN)</summary>
+      <section id="tab-mskcc" class="panel" role="tabpanel">
+        <h2>Nomograma MSKCC pre-prostatectomia radical</h2>
+        <p class="lead">Probabilidade de achados patologicos na peca de prostatectomia radical, a partir de dados pre-operatorios.</p>
+        <form id="mskcc-form" class="form" novalidate>
           <div class="field">
-            <label for="r-density">Densidade de PSA <span class="unit">(ng/mL/g)</span></label>
-            <input id="r-density" name="density" type="number" inputmode="decimal" min="0" max="10" step="0.001" placeholder="ex.: 0.12">
+            <label for="m-age">Idade <span class="unit">(anos)</span></label>
+            <input id="m-age" name="age" type="number" inputmode="numeric" min="30" max="90" step="1" placeholder="ex.: 64" required>
+          </div>
+          <div class="field">
+            <label for="m-psa">PSA pre-operatorio <span class="unit">(ng/mL)</span></label>
+            <input id="m-psa" name="psa" type="number" inputmode="decimal" min="0.1" max="300" step="0.01" placeholder="ex.: 6.5" required>
           </div>
           <div class="field field--split">
             <div>
-              <label for="r-pos">Fragmentos positivos</label>
-              <input id="r-pos" name="pos" type="number" inputmode="numeric" min="0" max="60" step="1" placeholder="ex.: 3">
+              <label for="m-gp">Gleason primario</label>
+              <select id="m-gp" name="gp" required><option value="3">3</option><option value="4">4</option><option value="5">5</option></select>
             </div>
             <div>
-              <label for="r-total">Fragmentos totais</label>
-              <input id="r-total" name="total" type="number" inputmode="numeric" min="1" max="60" step="1" placeholder="ex.: 12">
+              <label for="m-gs">Gleason secundario</label>
+              <select id="m-gs" name="gs" required><option value="3">3</option><option value="4">4</option><option value="5">5</option></select>
             </div>
           </div>
-        </details>
+          <p class="derived" id="m-gg">Grade Group (ISUP): &mdash;</p>
+          <div class="field">
+            <label for="m-stage">Estadio clinico (cT) <span class="unit">&mdash; toque retal, AJCC 8&ordf; ed.</span></label>
+            <select id="m-stage" name="stage" required>
+              <option value="T1c">T1c (nao palpavel)</option><option value="T2a">T2a</option><option value="T2b">T2b</option>
+              <option value="T2c">T2c</option><option value="T3a">T3a</option><option value="T3b">T3b</option>
+            </select>
+          </div>
+          <button type="submit" class="btn">Calcular</button>
+        </form>
+        <div id="mskcc-result" class="result" hidden></div>
+        <div class="source">
+          <strong>Fonte:</strong> Metodologia de Kattan MW, Eastham JA, Scardino PT et al. (MSKCC).
+          Coeficientes da ferramenta online <em>MSKCC Prostate Cancer Nomograms</em>, versao de 2 de junho de 2022
+          (regressao logistica com spline cubico restrito). Checagem cruzada: MedPhysUL/prostate-nomograms.<br>
+          <strong>Coorte:</strong> institucional MSKCC (Nova York, EUA), n &asymp; 13.600&ndash;14.900 por desfecho;
+          populacao predominantemente branca. <strong>Nao inclui populacao brasileira.</strong>
+        </div>
+      </section>
 
-        <button type="submit" class="btn">Calcular</button>
-      </form>
+      <section id="tab-psadt" class="panel" role="tabpanel" hidden>
+        <h2>Tempo de duplicacao do PSA (PSADT) e velocidade</h2>
+        <p class="lead">Informe pelo menos 2 pares de data e PSA (idealmente &ge; 3). Ordem indiferente.</p>
+        <form id="psadt-form" class="form" novalidate>
+          <div id="psadt-rows"></div>
+          <button type="button" class="btn btn--ghost" id="psadt-add">+ Adicionar medida</button>
+          <button type="submit" class="btn">Calcular</button>
+        </form>
+        <div id="psadt-result" class="result" hidden></div>
+        <div class="source">
+          <strong>PSADT</strong> = ln(2) / (coeficiente angular da regressao linear de ln[PSA] vs tempo).
+          <strong>Velocidade</strong> = coeficiente angular da regressao linear de PSA vs tempo (ng/mL/ano).
+          Metodo identico ao <em>MSKCC PSA Doubling Time nomogram</em>.<br>
+          <strong>Fontes:</strong> Schmid HP, McNeal JE, Stamey TA. <em>Cancer.</em> 1993;71(6):2031&ndash;2040;
+          Carter HB, Pearson JD, Metter EJ et al. <em>JAMA.</em> 1992;267(16):2215&ndash;2220.
+        </div>
+      </section>
 
-      <div id="risco-result" class="result" hidden></div>
+      <section id="tab-risco" class="panel" role="tabpanel" hidden>
+        <h2>Classificacao de grupo de risco</h2>
+        <p class="lead">D'Amico (1998) e NCCN v1.2025 lado a lado.</p>
+        <form id="risco-form" class="form" novalidate>
+          <div class="field">
+            <label for="r-psa">PSA <span class="unit">(ng/mL)</span></label>
+            <input id="r-psa" name="psa" type="number" inputmode="decimal" min="0.1" max="300" step="0.01" placeholder="ex.: 8.0" required>
+          </div>
+          <div class="field field--split">
+            <div>
+              <label for="r-gp">Gleason primario</label>
+              <select id="r-gp" name="gp" required><option value="3">3</option><option value="4">4</option><option value="5">5</option></select>
+            </div>
+            <div>
+              <label for="r-gs">Gleason secundario</label>
+              <select id="r-gs" name="gs" required><option value="3">3</option><option value="4">4</option><option value="5">5</option></select>
+            </div>
+          </div>
+          <p class="derived" id="r-gg">Grade Group (ISUP): &mdash;</p>
+          <div class="field">
+            <label for="r-stage">Estadio clinico (cT)</label>
+            <select id="r-stage" name="stage" required>
+              <option value="T1c">T1c</option><option value="T1a">T1a</option><option value="T1b">T1b</option>
+              <option value="T2a">T2a</option><option value="T2b">T2b</option><option value="T2c">T2c</option>
+              <option value="T3a">T3a</option><option value="T3b">T3b</option><option value="T4">T4</option>
+            </select>
+          </div>
+          <details class="optional">
+            <summary>Campos opcionais (refinam a subclassificacao NCCN)</summary>
+            <div class="field">
+              <label for="r-density">Densidade de PSA <span class="unit">(ng/mL/g)</span></label>
+              <input id="r-density" name="density" type="number" inputmode="decimal" min="0" max="10" step="0.001" placeholder="ex.: 0.12">
+            </div>
+            <div class="field field--split">
+              <div><label for="r-pos">Fragmentos positivos</label><input id="r-pos" name="pos" type="number" inputmode="numeric" min="0" max="60" step="1" placeholder="ex.: 3"></div>
+              <div><label for="r-total">Fragmentos totais</label><input id="r-total" name="total" type="number" inputmode="numeric" min="1" max="60" step="1" placeholder="ex.: 12"></div>
+            </div>
+          </details>
+          <button type="submit" class="btn">Calcular</button>
+        </form>
+        <div id="risco-result" class="result" hidden></div>
+        <div class="source">
+          <strong>D'Amico:</strong> D'Amico AV, Whittington R, Malkowicz SB et al. <em>JAMA.</em> 1998;280(11):969&ndash;974.
+          Coorte &asymp; 1.872 homens, Boston/EUA.<br>
+          <strong>NCCN:</strong> NCCN Guidelines &mdash; Prostate Cancer, v1.2025. <strong>Nenhuma coorte e brasileira.</strong>
+        </div>
+      </section>
+    </div>
 
-      <div class="source">
-        <strong>D'Amico:</strong> D'Amico AV, Whittington R, Malkowicz SB et al. <em>JAMA.</em> 1998;280(11):969&ndash;974.
-        Coorte &asymp; 1.872 homens, Boston/EUA, predominantemente branca.<br>
-        <strong>NCCN:</strong> NCCN Clinical Practice Guidelines in Oncology &mdash; Prostate Cancer, v1.2025 (diretriz de consenso; base majoritariamente norte-americana/europeia).
-        <strong>Nenhuma coorte e brasileira.</strong>
-      </div>
-    </section>
+    <!-- ============================================================ BEXIGA -->
+    <div class="disease-section" data-disease="bexiga" hidden>
+      <nav class="tabs" role="tablist" aria-label="Calculadoras de bexiga">
+        <button class="tab" role="tab" data-tab="eortc" aria-selected="true">EORTC (NMIBC)</button>
+      </nav>
 
-    <!-- ================= FONTES ================= -->
-    <section id="tab-fontes" class="panel" role="tabpanel" hidden>
-      <h2>Fontes e limitacoes</h2>
-      <div id="fontes-content" class="prose"></div>
-    </section>
+      <section id="tab-eortc" class="panel" role="tabpanel">
+        <h2>Tabelas de risco EORTC &mdash; NMIBC (Ta/T1)</h2>
+        <p class="lead">Probabilidade de recorrencia e progressao em 1 e 5 anos no cancer de bexiga nao musculo-invasivo.</p>
+        <form id="eortc-form" class="form" novalidate>
+          <div class="field">
+            <label for="e-num">Numero de tumores</label>
+            <select id="e-num"><option value="0">1 (unico)</option><option value="1">2 a 7</option><option value="2">&ge; 8</option></select>
+          </div>
+          <div class="field">
+            <label for="e-size">Tamanho do maior tumor</label>
+            <select id="e-size"><option value="0">&lt; 3 cm</option><option value="1">&ge; 3 cm</option></select>
+          </div>
+          <div class="field">
+            <label for="e-prior">Taxa de recorrencia previa</label>
+            <select id="e-prior"><option value="0">Primario (1&ordf; apresentacao)</option><option value="1">&le; 1/ano</option><option value="2">&gt; 1/ano</option></select>
+          </div>
+          <div class="field">
+            <label for="e-t">Categoria T</label>
+            <select id="e-t"><option value="0">Ta</option><option value="1">T1</option></select>
+          </div>
+          <div class="field">
+            <label for="e-cis">CIS concomitante</label>
+            <select id="e-cis"><option value="0">Nao</option><option value="1">Sim</option></select>
+          </div>
+          <div class="field">
+            <label for="e-grade">Grau (WHO 1973)</label>
+            <select id="e-grade"><option value="0">G1</option><option value="1">G2</option><option value="2">G3</option></select>
+          </div>
+          <button type="submit" class="btn">Calcular</button>
+        </form>
+        <div id="eortc-result" class="result" hidden></div>
+        <div class="source">
+          <strong>Fonte:</strong> Sylvester RJ, van der Meijden APM, Oosterlinck W, et al. <em>Eur Urol.</em> 2006;49(3):466&ndash;477.
+          Escores e faixas de probabilidade das tabelas de risco EORTC.<br>
+          <strong>Coorte:</strong> 2.596 pacientes, 7 ensaios EORTC (Ta/T1), Europa.
+          <strong>Limitacao de epoca:</strong> anterior ao BCG de manutencao e a re-RTU rotineira &mdash; tende a superestimar hoje.
+          Nenhuma coorte brasileira (existe validacao externa brasileira do escore).
+        </div>
+      </section>
+    </div>
+
+    <!-- ============================================================ RIM -->
+    <div class="disease-section" data-disease="rim" hidden>
+      <nav class="tabs" role="tablist" aria-label="Calculadoras de rim">
+        <button class="tab" role="tab" data-tab="imdc" aria-selected="true">IMDC (metastatico)</button>
+        <button class="tab" role="tab" data-tab="motzer" aria-selected="false">MSKCC/Motzer</button>
+        <button class="tab" role="tab" data-tab="leibovich" aria-selected="false">Leibovich (localizado)</button>
+      </nav>
+
+      <section id="tab-imdc" class="panel" role="tabpanel">
+        <h2>IMDC / Heng &mdash; CCR metastatico</h2>
+        <p class="lead">Modelo prognostico para carcinoma de celulas renais metastatico em terapia sistemica. Marque os fatores presentes.</p>
+        <form id="imdc-form" class="form" novalidate>
+          <label class="check"><input type="checkbox" id="i-kps"> Karnofsky &lt; 80%</label>
+          <label class="check"><input type="checkbox" id="i-time"> Diagnostico &rarr; terapia sistemica &lt; 1 ano</label>
+          <label class="check"><input type="checkbox" id="i-hb"> Hemoglobina &lt; limite inferior do normal</label>
+          <label class="check"><input type="checkbox" id="i-ca"> Calcio corrigido &gt; 10 mg/dL</label>
+          <label class="check"><input type="checkbox" id="i-neu"> Neutrofilos &gt; limite superior do normal</label>
+          <label class="check"><input type="checkbox" id="i-plt"> Plaquetas &gt; limite superior do normal</label>
+          <details class="optional">
+            <summary>Calcular calcio corrigido</summary>
+            <div class="field field--split">
+              <div><label for="i-cav">Calcio total <span class="unit">(mg/dL)</span></label><input id="i-cav" type="number" inputmode="decimal" step="0.1" placeholder="ex.: 9.8"></div>
+              <div><label for="i-alb">Albumina <span class="unit">(g/dL)</span></label><input id="i-alb" type="number" inputmode="decimal" step="0.1" placeholder="ex.: 3.2"></div>
+            </div>
+            <p class="derived" id="i-cacorr">Calcio corrigido: &mdash;</p>
+            <p class="note">Ca corrigido = Ca + 0,8 &times; (4 &minus; albumina). Marca automaticamente o fator se &gt; 10 mg/dL.</p>
+          </details>
+          <button type="submit" class="btn">Calcular</button>
+        </form>
+        <div id="imdc-result" class="result" hidden></div>
+        <div class="source">
+          <strong>Fonte:</strong> Heng DYC, Xie W, Regan MM, et al. <em>J Clin Oncol.</em> 2009;27(34):5794&ndash;5799.
+          <strong>Coorte:</strong> 645 pacientes, 7 centros (Canada/EUA), era da terapia-alvo. <strong>Nao brasileira.</strong>
+          OS mediana exibida e de referencia da coorte de validacao (varia entre estudos).
+        </div>
+      </section>
+
+      <section id="tab-motzer" class="panel" role="tabpanel" hidden>
+        <h2>MSKCC / Motzer &mdash; CCR metastatico</h2>
+        <p class="lead">Modelo prognostico classico (era da citocina). Marque os fatores presentes.</p>
+        <form id="motzer-form" class="form" novalidate>
+          <label class="check"><input type="checkbox" id="mo-kps"> Karnofsky &lt; 80%</label>
+          <label class="check"><input type="checkbox" id="mo-ldh"> LDH &gt; 1,5 &times; limite superior do normal</label>
+          <label class="check"><input type="checkbox" id="mo-hb"> Hemoglobina &lt; limite inferior do normal</label>
+          <label class="check"><input type="checkbox" id="mo-ca"> Calcio corrigido &gt; 10 mg/dL</label>
+          <label class="check"><input type="checkbox" id="mo-time"> Diagnostico &rarr; tratamento sistemico &lt; 1 ano</label>
+          <button type="submit" class="btn">Calcular</button>
+        </form>
+        <div id="motzer-result" class="result" hidden></div>
+        <div class="source">
+          <strong>Fonte:</strong> Motzer RJ, Mazumdar M, Bacik J, et al. <em>J Clin Oncol.</em> 1999;17(8):2530&ndash;2540 (atualizacao Motzer 2004).
+          <strong>Coorte:</strong> MSKCC (~670 pacientes). <strong>Limitacao de epoca:</strong> era do interferon/citocina. Nao brasileira.
+        </div>
+      </section>
+
+      <section id="tab-leibovich" class="panel" role="tabpanel" hidden>
+        <h2>Leibovich 2003 &mdash; CCR de celulas claras localizado</h2>
+        <p class="lead">Escore de risco de metastase apos nefrectomia (sobrevida livre de metastase).</p>
+        <form id="leibovich-form" class="form" novalidate>
+          <div class="field">
+            <label for="l-t">Estadio do tumor primario (pT)</label>
+            <select id="l-t"><option value="0">pT1a</option><option value="2">pT1b</option><option value="3">pT2</option><option value="4">pT3 a pT4</option></select>
+          </div>
+          <div class="field">
+            <label for="l-n">Linfonodos regionais (pN)</label>
+            <select id="l-n"><option value="0">pNx ou pN0</option><option value="2">pN1 ou pN2</option></select>
+          </div>
+          <div class="field">
+            <label for="l-size">Tamanho do tumor</label>
+            <select id="l-size"><option value="0">&lt; 10 cm</option><option value="1">&ge; 10 cm</option></select>
+          </div>
+          <div class="field">
+            <label for="l-grade">Grau nuclear (Fuhrman)</label>
+            <select id="l-grade"><option value="0">1</option><option value="0">2</option><option value="1">3</option><option value="3">4</option></select>
+          </div>
+          <div class="field">
+            <label for="l-nec">Necrose tumoral coagulativa</label>
+            <select id="l-nec"><option value="0">Ausente</option><option value="1">Presente</option></select>
+          </div>
+          <button type="submit" class="btn">Calcular</button>
+        </form>
+        <div id="leibovich-result" class="result" hidden></div>
+        <div class="source">
+          <strong>Fonte:</strong> Leibovich BC, Blute ML, Cheville JC, et al. <em>Cancer.</em> 2003;97(7):1663&ndash;1671.
+          <strong>Coorte:</strong> 1.671 pacientes, Mayo Clinic, CCR de celulas claras pos-nefrectomia. <strong>Nao brasileira.</strong>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============================================================ FONTES -->
+    <div class="disease-section" data-disease="fontes" hidden>
+      <section class="panel" role="tabpanel">
+        <h2>Fontes e limitacoes</h2>
+        <div id="fontes-content" class="prose"></div>
+      </section>
+    </div>
 
   </main>
 
@@ -191,6 +295,10 @@
   <script src="js/mskcc.js"></script>
   <script src="js/psadt.js"></script>
   <script src="js/risco.js"></script>
+  <script src="js/eortc.js"></script>
+  <script src="js/imdc.js"></script>
+  <script src="js/motzer.js"></script>
+  <script src="js/leibovich.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

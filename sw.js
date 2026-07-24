@@ -1,5 +1,5 @@
 /* Service worker: cache do app shell para uso offline. Sem dados de paciente em cache. */
-var CACHE = "gu-onco-calc-v1";
+var CACHE = "gu-onco-calc-v2";
 var ASSETS = [
   ".",
   "index.html",
@@ -8,6 +8,10 @@ var ASSETS = [
   "js/mskcc.js",
   "js/psadt.js",
   "js/risco.js",
+  "js/eortc.js",
+  "js/imdc.js",
+  "js/motzer.js",
+  "js/leibovich.js",
   "favicon.svg",
   "manifest.webmanifest"
 ];
