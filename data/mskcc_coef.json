@@ -1,0 +1,92 @@
+{
+  "_meta": {
+    "descricao": "Coeficientes do nomograma MSKCC pre-prostatectomia radical (modelos logisticos de desfecho patologico).",
+    "proveniencia": "Extraidos da ferramenta online MSKCC Prostate Cancer Nomograms (https://www.mskcc.org/nomograms/prostate/pre_op), conjunto de coeficientes versionado em 2 de junho de 2022.",
+    "metodologia_fonte_primaria": "Kattan MW, Eastham JA, Scardino PT, et al. (Memorial Sloan Kettering Cancer Center). Regressao logistica com spline cubico restrito (restricted cubic spline) sobre o PSA pre-operatorio.",
+    "checagem_cruzada": "Logica de calculo (transformacao de spline e link logistico) conferida contra a reimplementacao em Python de MedPhysUL/prostate-nomograms.",
+    "coorte": "Coorte institucional do MSKCC (Nova York, EUA); populacao predominantemente branca/segurada. N por modelo indicado no campo 'model_n'. NAO inclui populacao brasileira.",
+    "aviso": "Estimativas probabilisticas de apoio a decisao; nao substituem julgamento clinico.",
+    "link_gleason_grade_group": "GG1 = Gleason <=6 (referencia); GG2 = 3+4; GG3 = 4+3; GG4 = escore total 8; GG5 = escore total 9 ou 10.",
+    "estadio_referencia": "T1c (e demais T1) e a categoria de referencia (coeficiente 0)."
+  },
+  "spline_knots": {
+    "PSAPreopKnot1": 0.2,
+    "PSAPreopKnot2": 4.78,
+    "PSAPreopKnot3": 7.3,
+    "PSAPreopKnot4": 307.0
+  },
+  "models": {
+    "organ_confined": {
+      "rotulo": "Doenca orgao-confinada",
+      "intercept": 4.32614934,
+      "age": -0.02750214,
+      "psa": -0.23329264,
+      "psa_spline_1": 0.00150617,
+      "psa_spline_2": -0.00416692,
+      "gg2": -0.95627213,
+      "gg3": -1.48980407,
+      "gg4": -1.56000262,
+      "gg5": -2.55847357,
+      "stage_2a": -0.3016105,
+      "stage_2b": -0.88032957,
+      "stage_2c": -0.90212421,
+      "stage_3plus": -1.76093271,
+      "auc": 0.76634167,
+      "model_n": 14838
+    },
+    "extracapsular_extension": {
+      "rotulo": "Extensao extraprostatica (extracapsular)",
+      "intercept": -4.36644071,
+      "age": 0.02824699,
+      "psa": 0.22926508,
+      "psa_spline_1": -0.00153902,
+      "psa_spline_2": 0.00426701,
+      "gg2": 0.92649489,
+      "gg3": 1.38288589,
+      "gg4": 1.50616362,
+      "gg5": 2.43913196,
+      "stage_2a": 0.28084029,
+      "stage_2b": 0.86575467,
+      "stage_2c": 0.92857596,
+      "stage_3plus": 1.74854159,
+      "auc": 0.75896068,
+      "model_n": 14851
+    },
+    "seminal_vesicle": {
+      "rotulo": "Invasao de vesicula seminal",
+      "intercept": -6.97424875,
+      "age": 0.01975243,
+      "psa": 0.29093038,
+      "psa_spline_1": -0.00228885,
+      "psa_spline_2": 0.00639119,
+      "gg2": 1.30718733,
+      "gg3": 2.15458057,
+      "gg4": 2.27405845,
+      "gg5": 3.28350819,
+      "stage_2a": 0.26469091,
+      "stage_2b": 0.61733764,
+      "stage_2c": 1.26943224,
+      "stage_3plus": 1.15217769,
+      "auc": 0.83119521,
+      "model_n": 14845
+    },
+    "lymph_node": {
+      "rotulo": "Comprometimento linfonodal",
+      "intercept": -6.60038112,
+      "age": 0.01120972,
+      "psa": 0.29793074,
+      "psa_spline_1": -0.00237714,
+      "psa_spline_2": 0.0066205,
+      "gg2": 1.43597898,
+      "gg3": 2.42410932,
+      "gg4": 2.62563632,
+      "gg5": 3.41432454,
+      "stage_2a": 0.37735952,
+      "stage_2b": 0.68802559,
+      "stage_2c": 1.16380623,
+      "stage_3plus": 1.23807322,
+      "auc": 0.83633414,
+      "model_n": 13606
+    }
+  }
+}
